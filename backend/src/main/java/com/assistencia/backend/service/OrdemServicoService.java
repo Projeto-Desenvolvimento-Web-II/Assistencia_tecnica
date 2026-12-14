@@ -44,6 +44,7 @@ public class OrdemServicoService {
         ordem.setAparelho(aparelho);
         ordem.setTecnico(tecnico);
         ordem.setDefeitoRelatado(dados.getDefeitoRelatado());
+        ordem.setDiagnostico(dados.getDiagnostico());
         ordem.setSituacao(SituacaoOrdem.Aberta);
         ordem.setDataAbertura(LocalDateTime.now());
         ordem= ordemRepository.save(ordem);
@@ -72,7 +73,9 @@ public class OrdemServicoService {
         }
         ordem.setDefeitoRelatado(dados.getDefeitoRelatado());
         ordem.setDiagnostico(dados.getDiagnostico());
-        ordem.setSituacao(dados.getSituacao());
+        if (dados.getSituacao() != null) {
+            ordem.setSituacao(dados.getSituacao());
+        }
         return ordem;
     }
 

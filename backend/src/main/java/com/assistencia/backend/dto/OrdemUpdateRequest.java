@@ -19,6 +19,5 @@ public class OrdemUpdateRequest {
 
     private String diagnostico;
 
-    @NotNull(message = "Obrigatório informar a situação")
     private SituacaoOrdem situacao;
 }

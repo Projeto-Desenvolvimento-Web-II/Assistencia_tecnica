@@ -18,4 +18,7 @@ public class OrdemRequest {
 
     @NotBlank(message = "Obrigatório informar o defeito relatado")
     private String defeitoRelatado;
+
+    private String diagnostico;
+
 }
