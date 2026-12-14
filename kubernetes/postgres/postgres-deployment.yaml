@@ -12,12 +12,21 @@ spec:
       containers:
       - name: postgres
         image: postgres:16-alpine
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: volume-postgres
         ports:
         - containerPort: 5432
         envFrom:
           - configMapRef:
               name: cfgmap-postgres
+      volumes:
+      - name: volume-postgres
+        persistentVolumeClaim:
+          claimName: pvc-1
+
   replicas: 1
   selector:
     matchLabels:
       app: pod-postgres
+  
