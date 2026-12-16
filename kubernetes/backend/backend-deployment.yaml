@@ -17,6 +17,8 @@ spec:
           - containerPort: 8080
 
         env:
+          - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+            value: "svc-kafka:9092"
           - name: SPRING_DATASOURCE_URL
             value: jdbc:postgresql://svc-pod-postgres:5432/assistencia
           - name: SPRING_DATASOURCE_USERNAME
@@ -29,6 +31,20 @@ spec:
               configMapKeyRef:
                 name: cfgmap-postgres
                 key:  POSTGRES_PASSWORD
+        livenessProbe:
+          httpGet:
+            path: /api/clientes
+            port: 8080
+          periodSeconds: 10
+          failureThreshold: 3
+          initialDelaySeconds: 20
+        readinessProbe:
+          httpGet:
+            path: /api/clientes
+            port: 8080
+          periodSeconds: 10
+          failureThreshold: 10
+          initialDelaySeconds: 3
   replicas: 3
   selector:
     matchLabels:

@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: kafka-statefulset
+spec:
+  replicas: 1
+  template:
+    metadata:
+      name: kafka
+      labels:
+        app: kafka
+    spec:
+      containers:
+        - name: kafka
+          image: apache/kafka:3.9.0
+          ports:
+            - containerPort: 9092
+            - containerPort: 9093
+          envFrom:
+            - configMapRef:
+                name: cfgmap-kafka
+          volumeMounts:
+            - name: volume-kafka
+              mountPath: /var/lib/kafka/data
+          readinessProbe:
+            tcpSocket:
+              port: 9092
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+  volumeClaimTemplates:
+    - metadata:
+        name: volume-kafka
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: sc-kafka
+        resources:
+          requests:
+            storage: 5Gi
+
+  selector:
+    matchLabels:
+      app: kafka
+  serviceName: svc-kafka

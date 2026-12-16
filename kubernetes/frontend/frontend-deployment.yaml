@@ -15,6 +15,20 @@ spec:
         
         ports: 
         - containerPort: 4200
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 4200
+          periodSeconds: 10
+          failureThreshold: 3
+          initialDelaySeconds: 20
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 4200
+          periodSeconds: 10
+          failureThreshold: 3
+          initialDelaySeconds: 20
   replicas: 1
   selector:
     matchLabels:

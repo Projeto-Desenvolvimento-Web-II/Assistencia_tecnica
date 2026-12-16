@@ -20,6 +20,19 @@ spec:
         envFrom:
           - configMapRef:
               name: cfgmap-postgres
+        readinessProbe:
+          exec:
+            command:
+              - pg_isready
+              - -h
+              - localhost
+              - -p
+              - "5432"
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+
       volumes:
       - name: volume-postgres
         persistentVolumeClaim:
@@ -29,4 +42,3 @@ spec:
   selector:
     matchLabels:
       app: pod-postgres
-  
