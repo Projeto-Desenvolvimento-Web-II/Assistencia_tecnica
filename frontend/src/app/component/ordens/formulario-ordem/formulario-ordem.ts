@@ -16,7 +16,8 @@ import {
 
 import {
     OrdemServico,
-    DadosOrdem
+    DadosOrdem,
+    OrdemService
 } from '../orderns-service';
 
 import { TecnicoService } from '../../tecnicos/tecnico-service';
@@ -32,9 +33,11 @@ export class FormularioOrdem {
 
     private readonly aparelhoService = inject(AparelhoService);
     private readonly tecnicoService = inject(TecnicoService);
+    private readonly ordemService = inject(OrdemService)
 
     readonly aparelhos = this.aparelhoService.listar();
     readonly tecnicos = this.tecnicoService.listar();
+    readonly ordens = this.ordemService.listar()
 
     ordem = input<OrdemServico | null>(null);
 
@@ -100,7 +103,7 @@ export class FormularioOrdem {
             return;
         }
 
-
+   
 
     this.salvar.emit({
         aparelhoId: dados.aparelhoId,
@@ -108,7 +111,8 @@ export class FormularioOrdem {
         defeitoRelatado: dados.defeitoRelatado,
         diagnostico: dados.diagnostico || null,
         dataConclusao: this.formatarData(dados.dataConclusao),
-        dataEntrega: this.formatarData(dados.dataEntrega)
+        dataEntrega: this.formatarData(dados.dataEntrega),
+       situacao:'Aberta'
     });
     }
 }

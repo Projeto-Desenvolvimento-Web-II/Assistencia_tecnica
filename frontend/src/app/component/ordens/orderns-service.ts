@@ -48,6 +48,7 @@ export interface DadosOrdem {
     diagnostico: string | null;
     dataConclusao: string | null;
     dataEntrega: string | null;
+    situacao:string
 }
 
 export interface OrdemUpdateRequest {
