@@ -1,3 +1,4 @@
 .env
 .idea/
 .vscode/
+kubernetes/secret/secret.yaml
