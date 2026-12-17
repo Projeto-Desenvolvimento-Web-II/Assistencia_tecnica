@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Buscando codigo
+        uses: actions/checkout@v6
+      - name: Fazendo build da imagem frontend
+        run: docker build -t assistencia-tecnica_frontend:ci frontend
+
+  backend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Buscando codigo
+        uses: actions/checkout@v6
+      - name: Fazendo build da imagem backend
+        run: docker build -t assistencia-tecnica-backend:ci backend 
