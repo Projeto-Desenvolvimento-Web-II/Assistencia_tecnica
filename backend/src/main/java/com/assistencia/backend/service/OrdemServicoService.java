@@ -1,6 +1,7 @@
 package com.assistencia.backend.service;
 
 import com.assistencia.backend.dto.OrdemRequest;
+import com.assistencia.backend.dto.OrdemResponse;
 import com.assistencia.backend.dto.OrdemUpdateRequest;
 import com.assistencia.backend.exception.BusinessException;
 import com.assistencia.backend.exception.ResourceNotFindException;
@@ -12,11 +13,15 @@ import com.assistencia.backend.repository.ItemOrdemRepository;
 import com.assistencia.backend.repository.OrdemServicoRepository;
 import com.assistencia.backend.repository.TecnicoRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -28,6 +33,7 @@ public class OrdemServicoService {
     private final ItemOrdemRepository itemRepository;
     private final OrdemAlteradaEventProducer producer;
 
+    @CacheEvict(cacheNames = "ordens-lista", allEntries = true)
     @Transactional
     public OrdemServico abrir(OrdemRequest dados) {
         Aparelho aparelho = aparelhoRepository.findById(dados.getAparelhoId()).orElseThrow(() -> new ResourceNotFindException("Aparelho não encontrado"));
@@ -62,6 +68,9 @@ public class OrdemServicoService {
         return ordemRepository.buscar(situacao, tecnicoId, cliente == null ? "" : cliente.trim());
     }
 
+    @Caching(evict = { @CacheEvict(cacheNames = "ordem", key = "#id"),
+            @CacheEvict(cacheNames = "ordens-lista", allEntries = true)
+    })
     @Transactional
     public OrdemServico atualizar(Long id, OrdemUpdateRequest dados) {
         OrdemServico ordem = buscarPorId(id);
@@ -79,6 +88,10 @@ public class OrdemServicoService {
         return ordem;
     }
 
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "ordem", key = "#id"),
+            @CacheEvict(cacheNames = "ordens-lista", allEntries = true)
+    })
     @Transactional
     public OrdemServico alterarSituacao(Long id, SituacaoOrdem destino) {
         OrdemServico ordem = buscarPorId(id);
@@ -95,6 +108,10 @@ public class OrdemServicoService {
         return ordem;
     }
 
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "ordem", key = "#id"),
+            @CacheEvict(cacheNames = "ordens-lista", allEntries = true)
+    })
     @Transactional
     public void excluir(Long id) {
         OrdemServico ordem = buscarPorId(id);
@@ -150,4 +167,27 @@ public class OrdemServicoService {
         );
         producer.publicarAlteracao(evento);
     }
+
+    @Cacheable(cacheNames = "ordem", key = "#id")
+    @Transactional(readOnly = true)
+    public OrdemResponse buscarResponsePorId(Long id) {
+        OrdemServico ordem = buscarPorId(id);
+        return new OrdemResponse(ordem, calcularTotal(id));
+    }
+
+    @Cacheable(cacheNames = "ordens-lista", key = "'todas'",
+            condition = "#situacao == null and #tecnicoId == null and (#cliente == null or #cliente.isBlank())")
+    @Transactional(readOnly = true)
+    public List<OrdemResponse> listarResponse(SituacaoOrdem situacao, Long tecnicoId, String cliente) {
+        List<OrdemServico> ordens = buscar(situacao, tecnicoId, cliente);
+        List<OrdemResponse> resposta = new ArrayList<>();
+
+        for (OrdemServico ordem : ordens) {
+            resposta.add(new OrdemResponse(ordem, calcularTotal(ordem.getId())));
+        }
+
+        return resposta;
+    }
+
+
 }

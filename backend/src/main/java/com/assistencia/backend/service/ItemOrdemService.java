@@ -9,6 +9,8 @@ import com.assistencia.backend.model.SituacaoOrdem;
 import com.assistencia.backend.repository.ItemOrdemRepository;
 import com.assistencia.backend.repository.ServicoRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +23,10 @@ public class ItemOrdemService {
     private final ServicoRepository servicoRepository;
     private final OrdemServicoService ordemService;
 
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "ordem", key = "#ordemId"),
+            @CacheEvict(cacheNames = "ordens-lista", allEntries = true)
+    })
     @Transactional
     public ItemOrdem adicionar(Long ordemId, ItemOrdemRequest dados) {
         OrdemServico ordem = ordemService.buscarPorId(ordemId);
@@ -48,6 +54,10 @@ public class ItemOrdemService {
         return item;
     }
 
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "ordem", key = "#ordemId"),
+            @CacheEvict(cacheNames = "ordens-lista", allEntries = true)
+    })
     @Transactional
     public ItemOrdem atualizar(Long ordemId, Long itemId, ItemOrdemRequest dados) {
         ItemOrdem item = buscar(ordemId, itemId);
@@ -57,6 +67,10 @@ public class ItemOrdemService {
         return item;
     }
 
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "ordem", key = "#ordemId"),
+            @CacheEvict(cacheNames = "ordens-lista", allEntries = true)
+    })
     @Transactional
     public void excluir(Long ordemId, Long itemId) {
         ItemOrdem item = buscar(ordemId, itemId);

@@ -3,11 +3,13 @@ import com.assistencia.backend.model.OrdemServico;
 import com.assistencia.backend.model.SituacaoOrdem;
 import lombok.Getter;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Getter
-public class OrdemResponse {
+public class OrdemResponse implements Serializable {
+    private static final long serialVersionUID = 1L;
     private final Long id;
     private final Long aparelhoId;
     private final String aparelho;
