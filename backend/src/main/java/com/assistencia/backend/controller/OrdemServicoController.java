@@ -29,13 +29,13 @@ public class OrdemServicoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<OrdemResponse> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(montar(ordemService.buscarPorId(id)));
+        return ResponseEntity.ok(ordemService.buscarResponsePorId(id));
     }
 
     @GetMapping
-    public ResponseEntity<List<OrdemResponse>> listar(@RequestParam(required = false, name = "status") SituacaoOrdem situacao, @RequestParam(required = false) Long tecnicoId, @RequestParam(required = false) String cliente) {
-        List<OrdemResponse> lista = ordemService.buscar(situacao, tecnicoId, cliente).stream().map(this::montar).toList();
-        return ResponseEntity.ok(lista);
+    public ResponseEntity<List<OrdemResponse>> listar(@RequestParam(required = false, name = "status") SituacaoOrdem situacao,
+                                                      @RequestParam(required = false) Long tecnicoId, @RequestParam(required = false) String cliente) {
+        return ResponseEntity.ok(ordemService.listarResponse(situacao, tecnicoId, cliente));
     }
 
     @PutMapping("/{id}")
