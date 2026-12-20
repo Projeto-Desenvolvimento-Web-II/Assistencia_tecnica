@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
+import { AuthService } from './auth.service';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -12,7 +13,7 @@ import { finalize } from 'rxjs';
   styleUrl: './login.scss',
 })
 export class Login {
-  private readonly http = inject(HttpClient);
+  private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
   email = '';
@@ -35,11 +36,8 @@ export class Login {
 
     this.carregando.set(true);
 
-    this.http
-      .post<unknown>('http://localhost:8080/api/auth/login', {
-        email: this.email.trim(),
-        senha: this.senha,
-      })
+    this.auth
+      .login(this.email.trim(), this.senha)
       .pipe(finalize(() => this.carregando.set(false)))
       .subscribe({
         next: () => {
