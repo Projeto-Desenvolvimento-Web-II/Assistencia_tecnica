@@ -28,7 +28,7 @@ export class ClienteService {
 
     constructor(private http : HttpClient){}
 
-    readonly URL='http://localhost:8080/api/clientes'
+    readonly URL='/api/clientes'
 
     private readonly clientes = signal<Cliente[]>([
         

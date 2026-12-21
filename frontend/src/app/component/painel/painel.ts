@@ -12,7 +12,6 @@ import {
 
 import { ClienteService } from '../clientes/cliente-service';
 import { OrdemService } from '../ordens/orderns-service';
-import { AgendamentoService } from '../agendamentos/agendamento-service';
 import { AparelhoService } from '../aparelhos/aparelhos-service';
 
 @Component({
@@ -33,18 +32,15 @@ export class Painel implements OnInit {
     private readonly clienteService = inject(ClienteService);
     private readonly ordemService = inject(OrdemService);
     private readonly aparelhoService = inject(AparelhoService);
-    private readonly agendamentoService = inject(AgendamentoService);
 
     readonly clientes = this.clienteService.listar();
     readonly ordens = this.ordemService.listar();
     readonly aparelhos = this.aparelhoService.listar();
-    readonly agendamentos = this.agendamentoService.listar();
 
     readonly dataAtual = new Intl.DateTimeFormat('pt-BR', {
         dateStyle: 'full'
     }).format(new Date());
 
-    private readonly hojeISO = this.obterDataLocalISO();
 
     readonly totalClientes = computed(() =>
         this.clientes().length
@@ -67,52 +63,9 @@ export class Painel implements OnInit {
         }).length
     );
 
-    readonly agendamentosFuturos = computed(() =>
-        this.agendamentos()
-            .filter(agendamento => {
 
-                const data = agendamento.inicio?.slice(0, 10);
 
-                const situacao = this.normalizarSituacao(
-                    agendamento.status
-                );
 
-                return data >= this.hojeISO &&
-                    (
-                        situacao === 'AGENDADO' ||
-                        situacao === 'CONFIRMADO'
-                    );
-            })
-            .sort((a, b) =>
-                a.inicio.localeCompare(b.inicio)
-            )
-    );
-
-    readonly proximosAgendamentos = computed(() =>
-        this.agendamentosFuturos()
-            .slice(0, 5)
-            .map(agendamento => ({
-                ...agendamento,
-
-                cliente: agendamento.clienteNome ??
-                    `Cliente #${agendamento.clienteId}`,
-
-                tecnico: agendamento.tecnicoNome ??
-                    `Técnico #${agendamento.tecnicoId}`,
-
-                data: agendamento.inicio.slice(0, 10),
-
-                horario: agendamento.inicio.slice(11, 16),
-
-                status: this.formatarSituacao(
-                    agendamento.status
-                )
-            }))
-    );
-
-    readonly totalAgendamentosFuturos = computed(() =>
-        this.agendamentosFuturos().length
-    );
 
     readonly ordensRecentes = computed(() =>
         [...this.ordens()]
@@ -200,7 +153,6 @@ export class Painel implements OnInit {
     ngOnInit(): void {
         this.ordemService.carregar();
         this.aparelhoService.carregar();
-        this.agendamentoService.carregar();
     }
 
     private normalizarSituacao(situacao: string): string {
@@ -223,16 +175,6 @@ export class Painel implements OnInit {
         };
 
         return nomes[valor] ?? situacao.replace(/_/g, ' ');
-    }
-
-    private obterDataLocalISO(): string {
-        const hoje = new Date();
-
-        const ano = hoje.getFullYear();
-        const mes = String(hoje.getMonth() + 1).padStart(2, '0');
-        const dia = String(hoje.getDate()).padStart(2, '0');
-
-        return `${ano}-${mes}-${dia}`;
     }
 
     formatarData(data: string): string {

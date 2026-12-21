@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: svc-pod-frontend
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 4200
       targetPort: 4200

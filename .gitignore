@@ -1,4 +1,6 @@
 .env
 .idea/
 .vscode/
-kubernetes/secret/secret.yaml
+/kubernetes/secrets/
+*.pem
+.env

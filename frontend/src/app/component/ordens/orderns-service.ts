@@ -65,7 +65,7 @@ export class OrdemService {
 
     private readonly http = inject(HttpClient);
 
-    readonly URL = 'http://localhost:8080/api/ordens';
+    readonly URL = '/api/ordens';
 
     private readonly ordens = signal<OrdemServico[]>([]);
 

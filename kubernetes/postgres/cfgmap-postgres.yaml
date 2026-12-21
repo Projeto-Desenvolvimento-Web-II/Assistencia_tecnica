@@ -4,5 +4,4 @@ metadata:
   name: cfgmap-postgres
 data:
   POSTGRES_DB: "assistencia"
-  POSTGRES_USER: "admin"
-  POSTGRES_PASSWORD: "1234"
+  

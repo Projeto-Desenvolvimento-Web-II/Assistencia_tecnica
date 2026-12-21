@@ -8,7 +8,7 @@ export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
 
-  private readonly url = 'http://localhost:8080/api/auth/login';
+  private readonly url = '/api/auth/login';
   private readonly chave = 'token';
 
   readonly logado = signal<boolean>(localStorage.getItem('token') !== null);
