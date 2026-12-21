@@ -25,7 +25,7 @@ export class TecnicoService {
 
     private readonly http = inject(HttpClient);
 
-    readonly URL = 'http://localhost:8080/api/tecnicos';
+    readonly URL = '/api/tecnicos';
 
     private readonly tecnicos = signal<Tecnico[]>([]);
 

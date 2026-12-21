@@ -25,7 +25,7 @@ export class UsuarioService {
 
     private readonly http = inject(HttpClient);
 
-    private readonly URL = 'http://localhost:8080/api/usuarios';
+    private readonly URL = '/api/usuarios';
 
     private readonly usuarios = signal<Usuario[]>([]);
 

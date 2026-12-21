@@ -139,10 +139,6 @@
     background: rgba(18, 201, 149, 0.12);
 }
 
-.icone-indicador.roxo {
-    color: #8A7BFF;
-    background: rgba(138, 123, 255, 0.12);
-}
 
 .dados-indicador {
     display: flex;
@@ -307,25 +303,6 @@
     background: rgba(18, 201, 149, 0.12);
 }
 
-
-.registro-agendamento {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--cor-borda-azul);
-}
-
-.registro-agendamento:first-child {
-    padding-top: 0;
-}
-
-.registro-agendamento:last-child {
-    padding-bottom: 0;
-    border-bottom: none;
-}
-
 .data-agendamento {
     display: flex;
     flex-direction: column;
@@ -340,16 +317,6 @@
     background: var(--cor-input);
     border: 1px solid var(--cor-borda-azul);
     border-radius: 10px;
-}
-
-.data-agendamento strong {
-    font-size: 0.8rem;
-    color: var(--cor-destaque);
-}
-
-.data-agendamento span {
-    font-size: 0.75rem;
-    color: var(--cor-texto-secundario);
 }
 
 .total-ordens {

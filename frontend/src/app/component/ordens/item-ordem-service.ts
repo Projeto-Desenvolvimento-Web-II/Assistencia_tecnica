@@ -26,7 +26,7 @@ export class ItemOrdemService {
 
     private readonly http = inject(HttpClient);
 
-    readonly URL = 'http://localhost:8080/api/ordens';
+    readonly URL = '/api/ordens';
 
     private readonly itens = signal<ItemOrdem[]>([]);
 

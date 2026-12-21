@@ -34,7 +34,7 @@ export class AparelhoService {
 
     private readonly http = inject(HttpClient);
 
-    readonly URL = 'http://localhost:8080/api/aparelhos';
+    readonly URL = '/api/aparelhos';
 
     private readonly aparelhos = signal<Aparelho[]>([]);
 

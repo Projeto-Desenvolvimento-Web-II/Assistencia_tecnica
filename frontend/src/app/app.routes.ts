@@ -7,7 +7,6 @@ import { Servicos} from './component/servico/servico';
 import { Ordens } from './component/ordens/ordens';
 import { Aparelhos } from './component/aparelhos/aparelhos';
 import { Tecnicos } from './component/tecnicos/tecnicos';
-import { Agendamentos } from './component/agendamentos/agendamentos';
 import { Painel } from './component/painel/painel';
 import {  Usuarios } from './component/usuario/usuario';
 
@@ -46,10 +45,8 @@ export const routes: Routes = [
             {
                 path: 'tecnicos',
                 component: Tecnicos
-            },{
-            path: 'agendamentos',
-            component: Agendamentos
-        },{
+            }
+            ,{
                 path: 'painel',
                 component: Painel
             },

@@ -39,7 +39,7 @@ export interface DadosServico {
 export class ServicoService {
   private readonly http = inject(HttpClient);
 
-  private readonly URL = 'http://localhost:8080/api/servicos';
+  private readonly URL = '/api/servicos';
 
   private readonly servicos = signal<Servico[]>([]);
 

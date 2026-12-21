@@ -70,19 +70,6 @@
 
         </a>
 
-        <a class="card-indicador" routerLink="/agendamentos">
-
-            <div class="icone-indicador roxo">
-                <svg lucideCalendarDays [size]="24"></svg>
-            </div>
-
-            <div class="dados-indicador">
-                <p>Agendamentos futuros</p>
-                <h2>{{ totalAgendamentosFuturos() }}</h2>
-                <span>Visualizar agendamentos</span>
-            </div>
-
-        </a>
 
     </div>
 
@@ -147,61 +134,7 @@
 
         </section>
 
-        <section class="bloco-painel">
-
-            <div class="cabecalho-bloco">
-
-                <div>
-                    <h2>Próximos agendamentos</h2>
-                    <p>Atendimentos previstos</p>
-                </div>
-
-                <a routerLink="/agendamentos">
-                    Ver todos
-                    <svg lucideArrowRight [size]="16"></svg>
-                </a>
-
-            </div>
-
-            <div class="lista-registros">
-
-                @for (agendamento of proximosAgendamentos(); track agendamento.id) {
-
-                    <div class="registro-agendamento">
-
-                        <div class="data-agendamento">
-                            <strong>
-                                {{ formatarData(agendamento.data) }}
-                            </strong>
-
-                            <span>{{ agendamento.horario }}</span>
-                        </div>
-
-                        <div class="informacoes-agendamento">
-
-                            <strong>{{ agendamento.cliente }}</strong>
-
-                            <span>{{ agendamento.motivo}}</span>
-
-                            <small>
-                                Técnico: {{ agendamento.tecnico }}
-                            </small>
-
-                        </div>
-
-                    </div>
-
-                } @empty {
-
-                    <p class="estado-vazio">
-                        Não existem agendamentos futuros pendentes.
-                    </p>
-
-                }
-
-            </div>
-
-        </section>
+   
 
         <section class="bloco-painel">
 
